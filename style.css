@@ -1,0 +1,147 @@
+/* reset / base */
+* { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+html,body { height:100%; }
+
+body {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background: linear-gradient(135deg, #ff8fb1 0%, #ff5e8e 45%, #ff2e63 100%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* container principal */
+.container {
+  width: min(95%, 480px);
+  background: rgba(255,255,255,0.12);
+  padding: 26px;
+  border-radius: 18px;
+  color: #fff;
+  text-align:center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.04);
+  position: relative;
+  overflow: visible;
+}
+
+/* hearts container sits on top */
+.hearts {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  z-index: 5;
+}
+
+/* telas */
+.tela { display: none; }
+.tela.active { display:block; animation: fadeIn 400ms ease; }
+
+h1 { font-size: 26px; margin-bottom: 10px; letter-spacing: .2px; }
+.texto { font-size: 15px; line-height: 1.45; margin-bottom: 20px; color: rgba(255,255,255,0.95); }
+
+/* botoes */
+.botoes { display:flex; gap:12px; justify-content:center; margin-top:8px; }
+.botoes.coluna { flex-direction: column; }
+
+.btn {
+  background: rgba(255,255,255,0.95);
+  color: #ff2e63;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-weight:700;
+  cursor:pointer;
+  transform: translateZ(0);
+  transition: transform .18s ease, box-shadow .18s ease;
+  box-shadow: 0 6px 18px rgba(255,46,99,0.08);
+}
+.btn:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(255,46,99,0.12); }
+.btn.small { padding:8px 12px; font-size:14px; }
+
+/* efeito de brilho (classe adicionada via JS) */
+.container.shine {
+  animation: shineAnim 1s ease forwards;
+}
+@keyframes shineAnim {
+  0%   { box-shadow: 0 0 0 rgba(255,255,255,0); transform: translateY(0); }
+  40%  { box-shadow: 0 0 40px rgba(255,255,255,0.25); transform: translateY(-2px); }
+  100% { box-shadow: 0 0 14px rgba(255,255,255,0.08); transform: translateY(0); }
+}
+
+/* animação dos corações */
+.heart {
+  position: absolute;
+  bottom: 12px;
+  font-size: 18px;
+  will-change: transform, opacity;
+  pointer-events: none;
+  z-index: 6;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  transform-origin: center;
+  animation-name: floatUp;
+  animation-timing-function: linear;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.9) rotate(0deg); opacity: 1; }
+  30% { transform: translateY(-40%) scale(1.05) rotate(8deg); opacity: .95; }
+  100% { transform: translateY(-220%) scale(1.12) rotate(25deg); opacity: 0; }
+}
+
+/* surprise box (caixinha) */
+.surprise-wrap { margin-top:18px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.surprise-box { width:110px; height:80px; position:relative; perspective:700px; }
+.surprise-box .base {
+  width:100%; height:60px; background: linear-gradient(180deg,#f6c1e2,#f08bbf);
+  border-radius:8px; position:absolute; bottom:0; box-shadow: 0 10px 30px rgba(0,0,0,0.25), inset 0 -6px 12px rgba(255,255,255,0.12);
+}
+.surprise-box .lid {
+  width: 110%; height: 26px; background: linear-gradient(180deg,#ffd9ee,#ffb6db);
+  border-radius:8px; position:absolute; top:-6px; left:-5%;
+  transform-origin: center bottom;
+  transition: transform .7s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+/* quando abrir: o lid se levanta (rotateX negativo) e a base ganha brilho */
+.surprise-box.open .lid {
+  transform: rotateX(-65deg) translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+}
+.surprise-box.open .base {
+  animation: basePulse .9s ease;
+}
+@keyframes basePulse {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-6px) scale(1.02); }
+  100% { transform: translateY(0); }
+}
+
+/* mensagem que aparece depois de abrir */
+.box-message {
+  margin-top:12px;
+  background: rgba(255,255,255,0.06);
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: none;
+  color: #fff;
+}
+
+/* mostrar a mensagem quando a caixa está aberta (JS adiciona atributo) */
+.box-message.show { display:block; animation: fadeIn 400ms ease; }
+
+/* animação fadeIn */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* responsividade */
+@media (max-width:420px) {
+  h1 { font-size:22px; }
+  .btn { padding:10px 14px; font-size:15px; }
+  .surprise-box { width:86px; height:64px; }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pedido de Perdão</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="container" id="container">
+        <!-- Hearts container (corações flutuantes) -->
+        <div class="hearts" id="hearts"></div>
+
+        <!-- TELA 1: PEDIDO DE PERDÃO -->
+        <div class="tela active" id="tela1">
+            <h1>Meu amor... 💗</h1>
+            <p class="texto">
+                Eu sei que hoje não foi nosso melhor dia, e eu sinto muito mesmo por te deixar triste.
+                Você é meu bebe que entrou fazendo parte da minha vida, e nada no mundo vale a sua tristeza.
+                Eu sei que eu errei de ter te deixado assim, quero ser aquele menino feliz e alegre do seu lado. Voce e meu bebe meu dengo lengo, minha buchechaaaaa.
+                Do fundo do meu coração: <strong>me perdoa, meu amor?</strong>
+            </p>
+
+            <h3>Você aceita minhas desculpas, meu amor?</h3>
+            <div class="botoes">
+                <button onclick="aceitou()" class="btn">Sim 💞</button>
+                <button onclick="naoAceitou()" class="btn">Não 😢</button>
+            </div>
+        </div>
+
+        <!-- TELA 2: ACEITOU -->
+        <div class="tela" id="tela2">
+            <h1>Obaaa! 😍</h1>
+            <p class="texto">
+                Ótimo meu amor, fico MUITO feliz de você ter me perdoado.
+                Aliás... eu trouxe uma <strong>surpresinha</strong> pra você. 🎁💗
+            </p>
+
+            <h3>Quer saber qual é a surpresa?</h3>
+            <div class="botoes">
+                <button onclick="querSurpresa()" class="btn">Sim 😍</button>
+                <button onclick="naoQuerSurpresa()" class="btn">Não 😂</button>
+            </div>
+        </div>
+
+        <!-- TELA 3: NÃO ACEITOU -->
+        <div class="tela" id="tela3">
+            <h1>Poxa, amor... 😭</h1>
+            <p class="texto">
+                Então você não vai ganhar a surpresa...
+                Mas eu ainda te amo muito, viu. 💗
+            </p>
+        </div>
+
+        <!-- TELA 4: QUER SURPRESA (escolha) -->
+        <div class="tela" id="tela4">
+            <h1>Então vamos lá 😏💗</h1>
+            <p class="texto">Qual dessas delícias é a surpresa que eu preparei pra você?</p>
+
+            <div class="botoes coluna">
+                <button onclick="errado()" class="btn">Temaki com açaí 🍣🥭</button>
+                <button onclick="certo()" class="btn">Temaki + 10 Hot Phila + 10 Shake Couve 🍣🔥</button>
+            </div>
+        </div>
+
+        <!-- TELA 5: ERRADA -->
+        <div class="tela" id="tela5">
+            <h1>Ohnn... 😢</h1>
+            <p class="texto">Infelizmente você errou, meu amor.</p>
+        </div>
+
+        <!-- TELA 6: CERTA + CAIXINHA SURPRESA -->
+        <div class="tela" id="tela6">
+            <h1>AEEEE!! 🎉😍</h1>
+            <p class="texto">
+                Você acertou, meu amor!
+                Pode descer e vir buscar seu prêmio 😏🍣💗
+            </p>
+
+            <!-- Caixinha surpresa -->
+            <div class="surprise-wrap">
+                <div class="surprise-box" id="surpriseBox" aria-hidden="true">
+                    <div class="lid"></div>
+                    <div class="base"></div>
+                </div>
+
+                <button id="openBoxBtn" class="btn small" onclick="openBox()">Abrir a caixinha 🎁</button>
+            </div>
+
+            <!-- mensagem que aparece quando a caixa abre -->
+            <div id="boxMessage" class="box-message" aria-hidden="true">
+                <p>😄 Surpresa desbloqueada! Te espero lá embaixo com tudo prontinho 💕</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
